@@ -44,14 +44,16 @@ También puedes ejecutar desde IntelliJ la clase `cl.llanquihuetour.app.Main`.
 1. Ver todas las entidades.
 2. Buscar por RUT.
 3. Filtrar por texto.
-4. Crear orden de compra.
-5. Crear reserva con guía registrado.
-6. Salir.
+4. Registrar cliente.
+5. Registrar guía turístico.
+6. Crear orden de compra.
+7. Crear reserva.
+8. Salir.
 
 ## Ajustes según retroalimentación recibida
 
 - Se usa una sola representación del guía: `GuiaTuristico`.
 - `Reserva` compone un `Tour`, un `GuiaTuristico`, un `Cliente` y la cantidad de personas.
 - `Main` es el único punto de entrada del sistema.
-- La creación de reservas selecciona un guía ya registrado desde el menú.
+- Se pueden registrar clientes y guías desde el menú para crear reservas con personas nuevas o ya existentes.
 - El video de presentación se entrega como archivo `.mp4` en AVA; el repositorio queda listo para compartir su enlace.

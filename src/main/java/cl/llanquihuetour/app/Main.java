@@ -3,6 +3,9 @@ package cl.llanquihuetour.app;
 import cl.llanquihuetour.data.CargadorDatos;
 import cl.llanquihuetour.data.GestorEntidades;
 import cl.llanquihuetour.model.Cliente;
+import cl.llanquihuetour.model.Tarjeta;
+import cl.llanquihuetour.model.Rut;
+import cl.llanquihuetour.model.Direccion;
 import cl.llanquihuetour.model.OrdenDeCompra;
 import cl.llanquihuetour.model.Producto;
 import cl.llanquihuetour.model.Registrable;
@@ -38,9 +41,11 @@ public class Main {
                 case "1" -> verTodos(gestor);
                 case "2" -> buscar(gestor, scanner);
                 case "3" -> filtrar(gestor, scanner);
-                case "4" -> crearOrden(gestor, scanner);
-                case "5" -> crearReserva(gestor, scanner);
-                case "6" -> continuar = false;
+                case "4" -> registrarCliente(gestor, scanner);
+                case "5" -> registrarGuia(gestor, scanner);
+                case "6" -> crearOrden(gestor, scanner);
+                case "7" -> crearReserva(gestor, scanner);
+                case "8" -> continuar = false;
                 default -> System.out.println("Opción inválida.");
             }
         }
@@ -53,9 +58,11 @@ public class Main {
         System.out.println("1. Ver todas las entidades");
         System.out.println("2. Buscar por RUT");
         System.out.println("3. Filtrar por texto");
-        System.out.println("4. Crear orden de compra");
-        System.out.println("5. Crear reserva con guía registrado");
-        System.out.println("6. Salir");
+        System.out.println("4. Registrar cliente");
+        System.out.println("5. Registrar guía turístico");
+        System.out.println("6. Crear orden de compra");
+        System.out.println("7. Crear reserva");
+        System.out.println("8. Salir");
         System.out.print("Opción: ");
     }
 
@@ -79,6 +86,70 @@ public class Main {
         }
         for (Registrable entidad : resultados) {
             System.out.println("- " + entidad.mostrarDatos());
+        }
+    }
+
+    private static void registrarCliente(GestorEntidades gestor, Scanner scanner) {
+        try {
+            System.out.print("Nombre: ");
+            String nombre = scanner.nextLine();
+            System.out.print("RUT (12345678-9): ");
+            Rut rut = new Rut(scanner.nextLine());
+            System.out.print("Calle: ");
+            String calle = scanner.nextLine();
+            System.out.print("Ciudad: ");
+            String ciudad = scanner.nextLine();
+            System.out.print("Región: ");
+            String region = scanner.nextLine();
+            System.out.print("Teléfono: ");
+            String telefono = scanner.nextLine();
+            System.out.print("Correo: ");
+            String correo = scanner.nextLine();
+            System.out.print("Número tarjeta (12-16 dígitos): ");
+            String numeroTarjeta = scanner.nextLine();
+            System.out.print("Titular tarjeta: ");
+            String titular = scanner.nextLine();
+
+            Cliente cliente = new Cliente(nombre, rut, new Direccion(calle, ciudad, region),
+                    telefono, correo, new Tarjeta(numeroTarjeta, titular));
+            gestor.agregar(cliente);
+            gestor.indexarPorRut(rut.toString(), cliente);
+            System.out.println(cliente.registrar());
+        } catch (RutInvalidoException | IllegalArgumentException e) {
+            System.out.println("No se pudo registrar el cliente: " + e.getMessage());
+        }
+    }
+
+    private static void registrarGuia(GestorEntidades gestor, Scanner scanner) {
+        try {
+            System.out.print("Nombre: ");
+            String nombre = scanner.nextLine();
+            System.out.print("RUT (12345678-9): ");
+            Rut rut = new Rut(scanner.nextLine());
+            System.out.print("Calle: ");
+            String calle = scanner.nextLine();
+            System.out.print("Ciudad: ");
+            String ciudad = scanner.nextLine();
+            System.out.print("Región: ");
+            String region = scanner.nextLine();
+            System.out.print("Teléfono: ");
+            String telefono = scanner.nextLine();
+            System.out.print("Cargo: ");
+            String cargo = scanner.nextLine();
+            System.out.print("Sueldo: ");
+            double sueldo = Double.parseDouble(scanner.nextLine().trim());
+            System.out.print("Idioma: ");
+            String idioma = scanner.nextLine();
+
+            GuiaTuristico guia = new GuiaTuristico(nombre, rut, new Direccion(calle, ciudad, region),
+                    telefono, cargo, sueldo, idioma);
+            gestor.agregar(guia);
+            gestor.indexarPorRut(rut.toString(), guia);
+            System.out.println(guia.registrar());
+        } catch (NumberFormatException e) {
+            System.out.println("Sueldo inválido.");
+        } catch (RutInvalidoException | IllegalArgumentException e) {
+            System.out.println("No se pudo registrar el guía: " + e.getMessage());
         }
     }
 
