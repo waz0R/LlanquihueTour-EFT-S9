@@ -32,7 +32,7 @@ Los datos se cargan desde la carpeta `datos`:
 ## Clonar y ejecutar
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
+git clone https://github.com/waz0R/LlanquihueTour-Semana9-EFT.git
 cd LlanquihueTourEFT
 ./run.sh
 ```
