@@ -1,0 +1,3 @@
+# nombre|precio|responsable|actividades...
+Aventura Lagos|120000|Carlos Rios|Salida en bus|Paseo lacustre|Almuerzo
+Ruta Cultural|95000|Maria Silva|Frutillar|Puerto Varas|Cata gastronomica

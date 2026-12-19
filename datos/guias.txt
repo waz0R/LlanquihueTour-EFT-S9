@@ -1,0 +1,3 @@
+# nombre|rut|calle|ciudad|region|telefono|cargo|sueldo|idioma
+Carlos Rios|22333444-K|Varas 67|Puerto Varas|Los Lagos|656345678|Guia Senior|650000|Espanol
+Maria Silva|33444555-0|Lago 12|Frutillar|Los Lagos|656456789|Guia|520000|Ingles

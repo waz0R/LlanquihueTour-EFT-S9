@@ -1,0 +1,4 @@
+# nombre|precio|duracion|destino
+Lago Llanquihue|45000|4|Puerto Varas
+Volcan Osorno|60000|6|Osorno
+Saltos del Petrohue|30000|3|Petrohue
